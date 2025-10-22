@@ -1,0 +1,67 @@
+<%- include ('../layout/header.ejs') %>
+<div class="container">
+  <div class="row">
+    <% if(success_msg.length > 0){ %>
+         <div class="alert alert-success mt-3"><%= success_msg %></div>
+
+    <% } %>
+    <% if(error_msg.length > 0){ %>
+         <div class="alert alert-danger mt-3"><%= error_msg %></div>
+
+    <% } %>
+    <div class="col-lg-8 mx-auto mt-4 mb-3">
+      <div class="card shadow">
+        <div class="card-header">
+          <h4 class="card-title text-center">Your Cart</h4>
+        </div>
+
+        <div class="card-body p-4">
+          <% if(cartItems.length === 0){ %>
+            <p class="text-center">Your cart is empty.</p>
+          <% } else { %>
+            
+            <% cartItems.forEach(item => { %>
+              <div class="card mb-3 shadow-sm">
+                <div class="row g-0 align-items-center">
+                  <!-- Product Image -->
+                  <div class="col-md-3 text-center">
+                    <img src="../<%= item.product.productImage %>" 
+                         class="img-fluid rounded" 
+                         alt="<%= item.product.title %>" 
+                         style="max-height:120px;">
+                  </div>
+
+                  <!-- Product Details -->
+                  <div class="col-md-6">
+                    <div class="card-body">
+                      <h5 class="card-title mb-1"><%= item.product.title %></h5>
+                      <p class="card-text mb-1"><strong>Author:</strong> <%= item.product.author %></p>
+                      <p class="card-text mb-1"><strong>Price:</strong> <%= item.product.price %> Rs</p>
+                      <p class="card-text mb-0"><strong>Qty:</strong> <%= item.quantity %></p>
+                    </div>
+                  </div>
+
+                  <!-- Delete Button -->
+                  <div class="col-md-3 text-center">
+                    <a href="/cart/delete/<%= item.product._id %>" class="card-link">
+                      <i class="fa-solid fa-trash" style="color: #ad0000;"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            <% }) %>
+
+            <!-- Place Order Button -->
+            <div class="text-center mt-4">
+              <a href="/cart/order" class="btn btn-success btn-lg w-50">
+                Place Order
+              </a>
+            </div>
+
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../layout/footer.ejs') %>

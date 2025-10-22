@@ -1,0 +1,49 @@
+<%- include ('../layout/header.ejs') %>
+    <div class="container">
+        <div class="row">
+        <div class="col-lg-6 mx-auto mt-4">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h4 id="h1" class="card-title">Edit <%= product.title %></h4>
+                </div>
+                <div class="card-body p-4">
+            
+                    <form action="/admin/edit_product/<%= product._id %>" method="post" enctype="multipart/form-data" id="edit-form">
+                        
+                        <div class="mb-3">
+                            <label for="productImage" class="form-label">Product Image:</label>
+                            <input type="file" class="form-control form-control-lg" name="productImage" id="productImage"  >
+                            <img src="/<%= product.productImage %>" width="100" class="img-thumbnail">
+                        </div>
+                        <input type="hidden" name="old_productImage" value="<%= product.productImage %>">
+                        <div class="mb-3">
+                            <label for="title">Title:</label>
+                            <input type="text" class="form-control form-control-lg" name="title" id="title" value="<%= product.title %>"  required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="author">Author:</label>
+                            <input type="text" class="form-control form-control-lg" name="author" id="author" value="<%= product.author %>"  required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="genre">Genre:</label>
+                            <input type="text" class="form-control form-control-lg" name="genre" id="genre" value="<%= product.genre %>"  required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description">Description:</label>
+                            <input type="text" class="form-control form-control-lg" name="description" id="description" value="<%= product.description %>"  required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="price">Price:</label>
+                            <input type="text" class="form-control form-control-lg" name="price" id="price" value="<%= product.price %>"  required>
+                        </div>
+                        <div class="mb-3 d-grid">
+                            <button type="submit" class="btn btn-success">Edit</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+  <%- include('../layout/footer.ejs') %>

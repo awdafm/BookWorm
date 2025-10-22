@@ -1,0 +1,99 @@
+<%- include ('../layout/header.ejs') %>
+<div class="container">
+  <div class="row">
+    <% if(success_msg.length > 0){ %>
+      <div class="alert alert-success mt-3"><%= success_msg %></div>
+    <% } %>
+    <% if(error_msg.length > 0){ %>
+      <div class="alert alert-danger mt-3"><%= error_msg %></div>
+    <% } %>
+
+    <!-- Bigger main card -->
+    <div class="col-lg-10 mx-auto mt-4 mb-3">
+      <div class="card shadow">
+        <div class="card-header">
+          <h3 class="card-title text-center">Order Details</h3>
+        </div>
+
+        <div class="card-body p-4">
+          <form action="/order/confirm" method="post">
+            <!-- Order Items Section -->
+            <h5 class="mb-3">Items in Your Order</h5>
+            <% if(cartItems.length === 0){ %>
+              <p class="text-center">Your cart is empty.</p>
+            <% } else { %>
+              <% cartItems.forEach(item => { %>
+  <div class="card mb-3 shadow-sm p-2"> 
+    <div class="row g-0 align-items-center">
+      <!-- Product Image -->
+      <div class="col-md-3 text-center">
+        <img src="../<%= item.product.productImage %>" 
+            class="img-fluid rounded" 
+            alt="<%= item.product.title %>" 
+            style="max-height:120px;">
+      </div>
+
+      <!-- Product Details -->
+      <div class="col-md-9">
+        <div>
+          <h5 class="card-title mb-1"><%= item.product.title %></h5>
+          <p class="card-text mb-1"><strong>Price:</strong> <%= item.product.price %> Rs</p>
+          <p class="card-text mb-1"><strong>Qty:</strong> <%= item.quantity %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+<% }) %>
+
+              <!-- Total Price -->
+              <div class="text-end">
+                <h5>Total Price: <%= totalPrice %> Rs</h5>
+              </div>
+            <% } %>
+
+            <hr>
+
+            <!-- Payment Option -->
+            <h5 class="mb-3">Payment Option</h5>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="Cash on Delivery" checked>
+              <label class="form-check-label" for="cod">
+                Cash on Delivery
+              </label>
+            </div>
+
+            <hr>
+
+            <!-- Shipping Details -->
+            <h5 class="mb-3">Shipping Details</h5>
+            <div class="mb-3">
+              <label for="address" class="form-label">Address</label>
+              <input type="text" class="form-control" name="shippingAddress" id="address" required>
+            </div>
+            <div class="mb-3">
+              <label for="city" class="form-label">City</label>
+              <input type="text" class="form-control" name="city" id="city" required>
+            </div>
+            <div class="mb-3">
+              <label for="state" class="form-label">State</label>
+              <input type="text" class="form-control" name="state" id="state" required>
+            </div>
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone</label>
+              <input type="text" class="form-control" name="phone" id="phone" required>
+            </div>
+
+            <!-- Place Order Button -->
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-success btn-lg w-50">
+                Confirm Order
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../layout/footer.ejs') %>
+

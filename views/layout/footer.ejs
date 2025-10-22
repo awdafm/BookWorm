@@ -1,0 +1,30 @@
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.7/js/bootstrap.bundle.min.js" integrity="sha512-Tc0i+vRogmX4NN7tuLbQfBxa8JkfUSAxSFVzmU31nVdHyiHElPPy2cWfFacmCJKw0VqovrzKhdd2TSTMdAxp2g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdn.datatables.net/v/bs5/dt-2.3.2/datatables.min.js" integrity="sha384-rL0MBj9uZEDNQEfrmF51TAYo90+AinpwWp2+duU1VDW/RG7flzbPjbqEI3hlSRUv" crossorigin="anonymous"></script>
+  <script>
+  setTimeout(() => {
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+      alert.classList.add('fade');
+      alert.classList.add('show');
+      setTimeout(() => alert.remove(), 500); // remove from DOM
+    });
+  }, 3000); // 3 seconds
+   $(document).ready(function(){
+        $("table").DataTable({
+            order: [0,'asc']
+        })
+    })
+    $(document).ready(function(){
+        $("#searchBox").on('keyup',function(){
+            let value = $(this).val().toLowerCase();
+
+            $(".row.mt-3 .col-lg-3").filter(function(){
+                let text = $(this).text().toLowerCase();
+                $(this).toggle(text.indexOf(value) > -1)
+            })
+        })
+    })
+</script>
+
+</body>
+</html>

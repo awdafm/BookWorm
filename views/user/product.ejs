@@ -1,0 +1,31 @@
+<%- include ('../layout/header.ejs') %>
+    <div class="container">
+        <div class="row">
+        <div class="col-lg-6 mx-auto mt-4 mb-3">
+            <div class="card shadow">
+                <div class="card-header">
+                    <img src="/<%= product.productImage %>" class="card-img-top" height="400rem">
+                </div>
+                <div class="card-body p-4"> 
+                        <h3 class="card-title text-center"><%= product.title %></h3>
+                        <p>Author: <%= product.author %></p>
+                        <p>Genre: <%= product.genre %></p>
+                        <p>Description: <%= product.description %></p>
+                        <div style="display: flex;justify-content: space-between;"><span>Price: <%= product.price %> Rs</span><span>Qty: <select id="quantity-<%= product._id %>" style="border: none;">
+            <% for(let i=1; i <=4 ; i++) { %>
+                <option value="<%= i %>"><%= i %></option>
+
+            <% } %>
+        </select></span></div>
+                        
+                        <div class="mt-4 mb-3 d-grid">
+                            <a href="#" onclick="this.href='/addToCart/<%= product._id %>?quantity='+document.getElementById('quantity-<%= product._id %>').value" class="btn btn-danger">Add To Cart <i class="fa-solid fa-cart-plus"></i></a>
+                        </div>
+                    
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+  <%- include('../layout/footer.ejs') %>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookWorm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.7/css/bootstrap.min.css" integrity="sha512-fw7f+TcMjTb7bpbLJZlP8g2Y4XcCyFZW8uy8HsRZsH/SwbMw0plKHFHr99DN3l04VsYNwvzicUX/6qurvIxbxw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.datatables.net/v/bs5/dt-2.3.2/datatables.min.css" rel="stylesheet" integrity="sha384-nt2TuLL4RlRQ9x6VTFgp009QD7QLRCYX17dKj9bj51w2jtWUGFMVTveRXfdgrUdx" crossorigin="anonymous">
+</head>
+<body>
+     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+              <div class="container">
+                <a class="navbar-brand" href="/">BookWorm</a>
+                <!-- <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+                </button> -->
+                
+                </div>
+            </nav>
+<div class="container">
+        <div class="row">
+            <% if (error_msg.length > 0) { %>
+                <div class="alert alert-danger mt-3"><%= error_msg %></div>
+            <% } %>
+
+        <div class="col-lg-6 mx-auto mt-4">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h4 id="h1" class="card-title">Please Sign Up</h4>
+                </div>
+                <div class="card-body p-4">
+            
+                    <form action="/signup" method="post"  id="signup">
+                        <div class="mb-3">
+                            <input type="text" class="form-control form-control-lg" name="name" id="name" placeholder="Name" required>
+                        </div>
+                        <div class="mb-3 hstack">
+                            <input type="text" class="form-control form-control-lg" name="email" id="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control form-control-lg" name="phone" id="phone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="mb-3 hstack">
+                            <input type="text" class="form-control form-control-lg" name="password" id="password" placeholder="password" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-9">
+                                <input type="text" class="form-control form-control-lg" name="address" id="address" placeholder="Address" required>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control form-control-lg" name="zip" id="zip" placeholder="zip" required>
+                            </div>
+                            
+                        </div>
+                        <div class="mb-3 d-grid">
+                            <button type="submit" class="btn btn-success">Sign Up</button>
+                        </div>
+                        <p class="text-center">Already a member? <a data-toggle="tab" href="/signinPage">Sign In</a></p>
+                        
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<%- include ('layout/footer.ejs') %>
